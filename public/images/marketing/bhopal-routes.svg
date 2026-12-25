@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none" role="img" aria-labelledby="routeMapTitle routeMapDesc">
+  <title id="routeMapTitle">Illustrative Bhopal route coverage</title>
+  <desc id="routeMapDesc">Stylized map showing Hoshangabad Road, Kolar Road, M.P. Nagar and surrounding commercial areas</desc>
+  <rect width="640" height="520" rx="24" fill="#FEFAF1"/>
+  <rect x="24" y="24" width="592" height="472" rx="18" fill="#FFFFFF" stroke="#E4E0D8"/>
+
+  <path d="M70 390 C140 360, 180 300, 230 250 C280 200, 320 170, 390 150 C460 130, 520 120, 570 110" stroke="#E4E0D8" stroke-width="18" stroke-linecap="round"/>
+  <path d="M90 120 C150 160, 190 220, 240 280 C290 340, 340 390, 430 420 C500 442, 545 430, 580 390" stroke="#E4E0D8" stroke-width="14" stroke-linecap="round"/>
+  <path d="M120 450 C200 410, 260 340, 310 270 C360 200, 410 150, 500 120" stroke="#0C52A5" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10" opacity="0.85"/>
+  <path d="M80 200 C160 220, 220 260, 280 320 C340 380, 400 410, 510 400" stroke="#0BA66B" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 12" opacity="0.9"/>
+
+  <g>
+    <circle cx="230" cy="250" r="10" fill="#0C52A5"/>
+    <circle cx="230" cy="250" r="18" stroke="#0C52A5" stroke-width="2" opacity="0.25"/>
+    <text x="252" y="245" fill="#231F20" font-family="DM Sans, Segoe UI, sans-serif" font-size="16" font-weight="600">M.P. Nagar</text>
+    <text x="252" y="266" fill="#9B9D9F" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Central business area</text>
+  </g>
+
+  <g>
+    <circle cx="390" cy="150" r="10" fill="#0BA66B"/>
+    <circle cx="390" cy="150" r="18" stroke="#0BA66B" stroke-width="2" opacity="0.25"/>
+    <text x="412" y="145" fill="#231F20" font-family="DM Sans, Segoe UI, sans-serif" font-size="16" font-weight="600">Hoshangabad Road</text>
+    <text x="412" y="166" fill="#9B9D9F" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Major corridor</text>
+  </g>
+
+  <g>
+    <circle cx="280" cy="320" r="10" fill="#0C52A5"/>
+    <circle cx="280" cy="320" r="18" stroke="#0C52A5" stroke-width="2" opacity="0.25"/>
+    <text x="302" y="315" fill="#231F20" font-family="DM Sans, Segoe UI, sans-serif" font-size="16" font-weight="600">Kolar Road</text>
+    <text x="302" y="336" fill="#9B9D9F" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Retail &amp; neighbourhoods</text>
+  </g>
+
+  <g>
+    <circle cx="510" cy="400" r="8" fill="#0BA66B"/>
+    <text x="430" y="430" fill="#231F20" font-family="DM Sans, Segoe UI, sans-serif" font-size="14" font-weight="600">Commercial hotspots</text>
+  </g>
+
+  <rect x="48" y="48" width="188" height="64" rx="12" fill="#0C52A5"/>
+  <text x="68" y="78" fill="#FEFAF1" font-family="DM Sans, Segoe UI, sans-serif" font-size="14" font-weight="600">Illustrative coverage</text>
+  <text x="68" y="98" fill="#FEFAF1" font-family="DM Sans, Segoe UI, sans-serif" font-size="12" opacity="0.85">Not live GPS tracking</text>
+</svg>

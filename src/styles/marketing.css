@@ -1,0 +1,174 @@
+@keyframes marketing-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.marketing-fade-up {
+  animation: marketing-fade-up 0.7s ease-out both;
+}
+
+.marketing-fade-up-delay {
+  animation: marketing-fade-up 0.7s ease-out 0.12s both;
+}
+
+.marketing-fade-up-delay-2 {
+  animation: marketing-fade-up 0.7s ease-out 0.24s both;
+}
+
+.marketing-nav-shell {
+  backdrop-filter: blur(12px);
+  background: color-mix(
+    in srgb,
+    var(--navigation-background) 90%,
+    transparent
+  );
+}
+
+.marketing-hero-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--background) 94%, transparent) 0%,
+      color-mix(in srgb, var(--background) 78%, transparent) 42%,
+      color-mix(in srgb, var(--background) 18%, transparent) 72%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--background) 55%, transparent) 0%,
+      transparent 28%,
+      transparent 68%,
+      color-mix(in srgb, var(--background) 88%, transparent) 100%
+    );
+}
+
+.marketing-hero-copy {
+  color: var(--hero-text);
+}
+
+.marketing-hero-eyebrow {
+  color: var(--hero-eyebrow);
+}
+
+.marketing-hero-lead {
+  color: var(--hero-text-muted);
+}
+
+.marketing-hero-secondary {
+  background: var(--hero-secondary-bg) !important;
+  border-color: var(--hero-secondary-border) !important;
+  color: var(--hero-secondary-text) !important;
+}
+
+.marketing-hero-secondary:hover {
+  background: color-mix(
+    in srgb,
+    var(--hero-secondary-bg) 88%,
+    var(--foreground)
+  ) !important;
+}
+
+/* Mobile / tablet: dark translucent scrim + high-contrast copy */
+@media (max-width: 1023px) {
+  .marketing-hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(16, 24, 32, 0.18) 0%,
+        rgba(16, 24, 32, 0.42) 34%,
+        rgba(16, 24, 32, 0.72) 68%,
+        rgba(16, 24, 32, 0.88) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(16, 24, 32, 0.55) 0%,
+        rgba(16, 24, 32, 0.28) 48%,
+        rgba(16, 24, 32, 0.12) 100%
+      );
+  }
+
+  .marketing-hero-copy {
+    --hero-text: #f5f7fa;
+    --hero-text-muted: rgba(245, 247, 250, 0.88);
+    --hero-eyebrow: #c7ddf7;
+    --hero-secondary-bg: rgba(16, 24, 32, 0.42);
+    --hero-secondary-border: rgba(245, 247, 250, 0.78);
+    --hero-secondary-text: #f5f7fa;
+  }
+}
+
+.dark .marketing-hero-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 24, 32, 0.92) 0%,
+      rgba(16, 24, 32, 0.72) 42%,
+      rgba(16, 24, 32, 0.28) 72%,
+      rgba(16, 24, 32, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 24, 32, 0.55) 0%,
+      transparent 30%,
+      transparent 62%,
+      rgba(16, 24, 32, 0.82) 100%
+    );
+}
+
+@media (max-width: 1023px) {
+  .dark .marketing-hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(16, 24, 32, 0.35) 0%,
+        rgba(16, 24, 32, 0.58) 36%,
+        rgba(16, 24, 32, 0.82) 70%,
+        rgba(16, 24, 32, 0.92) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(16, 24, 32, 0.62) 0%,
+        rgba(16, 24, 32, 0.34) 55%,
+        rgba(16, 24, 32, 0.18) 100%
+      );
+  }
+}
+
+.marketing-route-map {
+  color: var(--foreground);
+}
+
+.marketing-route-map-canvas {
+  fill: var(--background);
+}
+
+.marketing-route-map-panel {
+  fill: var(--surface);
+  stroke: var(--border);
+}
+
+.marketing-route-map-road {
+  stroke: var(--border);
+}
+
+.marketing-route-map-label {
+  fill: var(--foreground);
+}
+
+.marketing-route-map-caption {
+  fill: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-fade-up,
+  .marketing-fade-up-delay,
+  .marketing-fade-up-delay-2 {
+    animation: none;
+  }
+}

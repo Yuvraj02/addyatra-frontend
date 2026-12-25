@@ -1,0 +1,7 @@
+.brand-gradient {
+  background-image: var(--brand-gradient);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
