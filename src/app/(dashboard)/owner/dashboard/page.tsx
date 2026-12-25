@@ -1,8 +1,10 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ChartContainer, LineChart } from "@/components/common/charts";
 import { ResponsiveContainer } from "@/components/common/layout/responsive-container";
+import { Button } from "@/components/common/ui/button";
 import { Card } from "@/components/common/ui/card";
 import { chartColors } from "@/config/chart-theme";
 import { typography } from "@/config/typography";
@@ -19,14 +21,29 @@ import {
   formatChartPeriod,
   formatTooltipPeriod,
 } from "@/features/analytics/lib/chart-format";
-import { getAccessToken } from "@/lib/auth/session";
+import { clearSession, getAccessToken } from "@/lib/auth/session";
 import { formatINRFromPaise } from "@/lib/utils/money";
 
 function OwnerDashboardContent() {
+  const router = useRouter();
   const filter = useAnalyticsFilter();
   const [data, setData] = useState<OwnerSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const handleLoadError = useCallback(
+    (err: unknown) => {
+      const message = err instanceof Error ? err.message : "Failed to load";
+      setData(null);
+      setError(message);
+      setLoading(false);
+      if (message === "unauthenticated") {
+        clearSession();
+        router.replace("/login");
+      }
+    },
+    [router],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -37,6 +54,7 @@ function OwnerDashboardContent() {
           setError("Sign in as OWNER to view analytics.");
           setLoading(false);
           setData(null);
+          router.replace("/login");
         }
       });
       return () => {
@@ -60,21 +78,20 @@ function OwnerDashboardContent() {
       })
       .catch((err) => {
         if (!cancelled) {
-          setData(null);
-          setError(err instanceof Error ? err.message : "Failed to load");
-          setLoading(false);
+          handleLoadError(err);
         }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [filter]);
+  }, [filter, handleLoadError, router]);
 
   const retry = () => {
     const token = getAccessToken();
     if (!token) {
       setError("Sign in as OWNER to view analytics.");
+      router.replace("/login");
       return;
     }
     setLoading(true);
@@ -84,11 +101,7 @@ function OwnerDashboardContent() {
         setData(summary);
         setLoading(false);
       })
-      .catch((err) => {
-        setData(null);
-        setError(err instanceof Error ? err.message : "Failed to load");
-        setLoading(false);
-      });
+      .catch(handleLoadError);
   };
 
   const statusCount = (status: string) =>
@@ -143,7 +156,14 @@ function OwnerDashboardContent() {
         <DateRangeFilter />
       </div>
 
-      {error && !data ? <p className="text-sm text-danger">{error}</p> : null}
+      {error && !data ? (
+        <Card>
+          <p className="text-sm text-danger">{error}</p>
+          <Button type="button" variant="secondary" className="mt-4" onClick={retry}>
+            Retry
+          </Button>
+        </Card>
+      ) : null}
 
       <ResponsiveContainer>
         <MetricCard

@@ -1,22 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/common/ui/button";
 import { cn } from "@/lib/utils/cn";
 import { typography } from "@/config/typography";
+import { clearSession } from "@/lib/auth/session";
 import type { DashboardShellProps } from "./dashboard-shell.types";
 
 export function DashboardShell({ title, nav, children }: DashboardShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
+
+  function onLogout() {
+    setLogoutError(null);
+    try {
+      clearSession();
+      setOpen(false);
+      router.replace("/login");
+    } catch {
+      setLogoutError("Could not sign out. Try again.");
+    }
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="flex min-h-screen">
         <aside
           className={cn(
-            "fixed inset-y-0 left-0 z-30 w-64 border-r border-border bg-surface p-5 transition-transform lg:static lg:translate-x-0",
+            "fixed inset-y-0 left-0 z-30 flex h-dvh w-64 shrink-0 flex-col border-r border-border bg-surface p-5 transition-transform lg:sticky lg:top-0 lg:self-start lg:translate-x-0",
             open ? "translate-x-0" : "-translate-x-full",
           )}
         >
@@ -26,7 +41,7 @@ export function DashboardShell({ title, nav, children }: DashboardShellProps) {
             </p>
             <h1 className={cn(typography.h4, "mt-2")}>{title}</h1>
           </div>
-          <nav className="flex flex-col gap-1">
+          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto">
             {nav.map((item) => {
               const active = pathname.startsWith(item.href);
               return (
@@ -46,6 +61,19 @@ export function DashboardShell({ title, nav, children }: DashboardShellProps) {
               );
             })}
           </nav>
+          <div className="mt-4 border-t border-border pt-4">
+            {logoutError ? (
+              <p className="mb-2 text-xs text-danger">{logoutError}</p>
+            ) : null}
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-full"
+              onClick={onLogout}
+            >
+              Log out
+            </Button>
+          </div>
         </aside>
 
         {open ? (

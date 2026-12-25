@@ -1,5 +1,7 @@
+import { RequireSession } from "@/components/common/auth/require-session";
 import { DashboardShell } from "@/components/common/layout/dashboard-shell";
 import { customerNav } from "@/config/navigation";
+import { ROLES } from "@/lib/constants/roles";
 
 export default function CustomerLayout({
   children,
@@ -7,8 +9,10 @@ export default function CustomerLayout({
   children: React.ReactNode;
 }) {
   return (
-    <DashboardShell title="Customer" nav={customerNav}>
-      {children}
-    </DashboardShell>
+    <RequireSession role={ROLES.CUSTOMER}>
+      <DashboardShell title="Customer" nav={customerNav}>
+        {children}
+      </DashboardShell>
+    </RequireSession>
   );
 }
